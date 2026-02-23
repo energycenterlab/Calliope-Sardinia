@@ -1,0 +1,41 @@
+nodes:
+  P1:
+    techs:
+      pv_farm_new:
+        flow_cap_max: 7868593
+      wind_onshore_new:
+        flow_cap_max: 4898729
+      wind_offshore_new:
+        flow_cap_max: 1350000
+
+  P2:
+    techs:
+      pv_farm_new:
+        flow_cap_max: 3562063
+      wind_onshore_new:
+        flow_cap_max: 1316700
+
+  P3:
+    techs:
+      pv_farm_new:
+        flow_cap_max: 2409139
+      wind_onshore_new:
+        flow_cap_max: 1684211
+
+  P4:
+    techs:
+      pv_farm_new:
+        flow_cap_max: 8685740
+      wind_onshore_new:
+        flow_cap_max: 4898729
+      wind_offshore_new:
+        flow_cap_max: 7619000
+
+  P5:
+    techs:
+      pv_farm_new:
+        flow_cap_max: 6818124
+      wind_onshore_new:
+        flow_cap_max: 2598208
+      wind_offshore_new:
+        flow_cap_max: 6854000

@@ -1,0 +1,22 @@
+nodes:
+  P1:
+    techs:
+      ccgt_natgas:
+        flow_cap_max: 640000
+      methanation_dac:
+        flow_cap_max: 5e8
+      electrolysis:
+        flow_cap_max: 5e8
+      h2_network_storage:
+      gas_network_storage:
+
+  P5:
+    techs:
+      ccgt_natgas:
+        flow_cap_max: 590000
+      methanation_dac:
+        flow_cap_max: 5e8
+      electrolysis:
+        flow_cap_max: 5e8
+      h2_network_storage:
+      gas_network_storage:

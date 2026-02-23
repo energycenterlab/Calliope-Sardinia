@@ -1,0 +1,93 @@
+techs:
+
+  ccgt_natgas:
+    name: 'Carbon-neutral CCGT'
+    color: '#848484'
+    base_tech: conversion
+    carrier_out: electricity
+    carrier_in: methane
+    lifetime: 25
+    flow_ramping: 0.8
+    flow_out_eff: 0.56
+    cost_flow_cap:
+      data: 800
+      index: monetary
+      dims: costs
+    cost_flow_out:
+      data: 0.00315
+      index: monetary
+      dims: costs
+    cost_om_annual:
+      data: 10.5
+      index: monetary
+      dims: costs
+
+  methanation_dac:
+    name: 'Methanation + DAC'
+    color: '#F5BCA9'
+    base_tech: conversion
+    carrier_out: methane
+    carrier_in: hydrogen
+    lifetime: 25
+    flow_out_eff: 0.8
+    cost_flow_cap:
+      data: 850
+      index: monetary
+      dims: costs
+    cost_om_annual:
+      data: 22.0
+      index: monetary
+      dims: costs
+
+  electrolysis:
+    name: 'Electrolysis'
+    color: '#DB4D70'
+    base_tech: conversion
+    carrier_out: hydrogen
+    carrier_in: electricity
+    lifetime: 18
+    flow_out_eff: 0.7
+    cost_flow_cap:
+      data: 800
+      index: monetary
+      dims: costs
+    cost_om_annual:
+      data: 10
+      index: monetary
+      dims: costs
+
+  h2_network_storage:
+    name: 'H2 network storage'
+    color: '#F5A9E1'
+    base_tech: storage
+    carrier_in: hydrogen
+    carrier_out: hydrogen
+    flow_cap_per_storage_cap_max: 0.01
+    lifetime: 50
+    flow_out_eff: 0.99
+    cost_storage_cap:
+      data: 0
+      index: monetary
+      dims: costs
+    cost_om_annual:
+      data: 0
+      index: monetary
+      dims: costs
+
+  gas_network_storage:
+    name: 'Gas network storage'
+    color: '#F5A9E1'
+    base_tech: storage
+    carrier_in: methane
+    carrier_out: methane
+    flow_cap_per_storage_cap_max: 0.01
+    lifetime: 50
+    flow_out_eff: 0.99
+    cost_storage_cap:
+      data: 0
+      index: monetary
+      dims: costs
+    cost_om_annual:
+      data: 0
+      index: monetary
+      dims: costs

@@ -1,0 +1,416 @@
+templates:
+  # Variable Renewable Energy (VRE)
+  vre:
+    base_tech: supply
+    carrier_out: electricity
+    lifetime: 25
+    source_unit: per_cap
+
+techs:
+  # SUPPLY TECHNOLOGIES
+  ## Traditional supply technologies
+  ### Coal power plant
+  coal:
+    name: 'Coal power'
+    base_tech: supply
+    carrier_out: electricity
+    flow_ramping: 0.6
+    lifetime: 35
+    flow_out_eff: 0.39
+    source_use_max: inf
+    cost_flow_cap:
+      data: 500
+      index: monetary
+      dims: costs
+    cost_flow_out:
+      data: [0.0013, 0.87]
+      index: [monetary, co2]
+      dims: costs
+    cost_om_annual:
+      data: 44.2
+      index: monetary
+      dims: costs
+    cost_flow_in:
+      data: 0.01
+      index: monetary
+      dims: costs
+
+  ### Natural gas plant (retrofit of coal plants)
+  natgas_ccs_rfit_coal:
+    name: 'Natural gas plant'
+    base_tech: supply
+    carrier_out: electricity
+    flow_ramping: 0.8
+    lifetime: 30
+    flow_out_eff: 0.59
+    source_use_max: inf
+    cost_flow_cap:
+      data: 2500
+      index: monetary
+      dims: costs
+    cost_flow_out:
+      data: [0.00315, 0.04]
+      index: [monetary, co2]
+      dims: costs
+    cost_flow_in:
+      data: 0.0291
+      index: monetary
+      dims: costs
+    cost_om_annual:
+      data: 10.5
+      index: monetary
+      dims: costs
+
+  ### IGCC power plant
+  syngas:
+    name: 'IGCC'
+    base_tech: supply
+    carrier_out: electricity
+    flow_ramping: 0.8
+    lifetime: 25
+    flow_out_eff: 0.46
+    source_use_max: inf
+    cost_flow_cap:
+      data: 500
+      index: monetary
+      dims: costs
+    cost_flow_out:
+      data: [0.0184, 0.74]
+      index: [monetary, co2]
+      dims: costs
+    cost_flow_in:
+      data: 0.01699
+      index: monetary
+      dims: costs
+    cost_om_annual:
+      data: 80
+      index: monetary
+      dims: costs
+
+  ### Fossil oil power plant
+  fossil_oil:
+    name: 'Fossil oil'
+    base_tech: supply
+    carrier_out: electricity
+    lifetime: 35
+    flow_ramping: 0.6
+    flow_out_eff: 0.38
+    source_use_max: inf
+    cost_flow_cap:
+      data: 500
+      index: monetary
+      dims: costs
+    cost_flow_out:
+      data: [0.023, 0.733]
+      index: [monetary, co2]
+      dims: costs
+    cost_flow_in:
+      data: 0.01
+      index: monetary
+      dims: costs
+    cost_om_annual:
+      data: 32
+      index: monetary
+      dims: costs
+
+  ### Solid biomass power plant
+  biomass:
+    name: 'Solid biomass'
+    base_tech: supply
+    carrier_out: electricity
+    lifetime: 25
+    flow_out_eff: 0.3
+    source_use_max: inf
+    cost_flow_cap:
+      data: 500
+      index: monetary
+      dims: costs
+    cost_flow_out:
+      data: [0.0118, 0.034]
+      index: [monetary, co2]
+      dims: costs
+    cost_flow_in:
+      data: 0.3
+      index: monetary
+      dims: costs
+    cost_om_annual:
+      data: 59
+      index: monetary
+      dims: costs
+
+  ### Biogas power plant
+  biogas:
+    name: 'Biogas'
+    base_tech: supply
+    carrier_out: electricity
+    lifetime: 20
+    flow_out_eff: 0.38
+    source_use_max: inf
+    cost_flow_cap:
+      data: 500
+      index: monetary
+      dims: costs
+    cost_flow_out:
+      data: [0.0184, 0.229]
+      index: [monetary, co2]
+      dims: costs
+    cost_flow_in:
+      data: 0.04
+      index: monetary
+      dims: costs
+    cost_om_annual:
+      data: 120
+      index: monetary
+      dims: costs
+
+  ### Bioliquid power plant
+  bioliquid:
+    name: 'Bioliquid'
+    base_tech: supply
+    carrier_out: electricity
+    lifetime: 20
+    flow_out_eff: 0.38
+    source_use_max: inf
+    cost_flow_cap:
+      data: 500
+      index: monetary
+      dims: costs
+    cost_flow_out:
+      data: [0.023, 0.054]
+      index: [monetary, co2]
+      dims: costs
+    cost_flow_in:
+      data: 0.22
+      index: monetary
+      dims: costs
+    cost_om_annual:
+      data: 30
+      index: monetary
+      dims: costs
+
+  ## Variable Renewable Energy (VRE) Sources
+  ### Existing rooftop photovoltaics
+  pv_roof:
+    name: 'Rooftop photovoltaic'
+    template: vre
+    cost_flow_cap:
+      data: 1150
+      index: monetary
+      dims: costs
+    cost_om_annual:
+      data: 27
+      index: monetary
+      dims: costs
+
+  ### New rooftop photovoltaics
+  pv_roof_new:
+    name: 'Rooftop photovoltaic new'
+    template: vre
+    cost_flow_cap:
+      data: 900
+      index: monetary
+      dims: costs
+    cost_om_annual:
+      data: 27
+      index: monetary
+      dims: costs
+
+  ### Existing farm photovoltaics
+  pv_farm:
+    name: 'Photovoltaic farm'
+    template: vre
+    cost_flow_cap:
+      data: 870
+      index: monetary
+      dims: costs
+    cost_om_annual:
+      data: 18.35
+      index: monetary
+      dims: costs
+
+  ### New farm photovoltaics
+  pv_farm_new:
+    name: 'Photovoltaic farm new'
+    template: vre
+    cost_flow_cap:
+      data: 750
+      index: monetary
+      dims: costs
+    cost_om_annual:
+      data: 18.35
+      index: monetary
+      dims: costs
+
+  ### Existing wind onshore
+  wind_onshore:
+    name: 'Wind on-shore'
+    template: vre
+    cost_flow_cap:
+      data: 1600
+      index: monetary
+      dims: costs
+    cost_om_annual:
+      data: 40
+      index: monetary
+      dims: costs
+
+  ### New wind onshore
+  wind_onshore_new:
+    name: 'Wind on-shore new'
+    template: vre
+    cost_flow_cap:
+      data: 1400
+      index: monetary
+      dims: costs
+    cost_om_annual:
+      data: 40
+      index: monetary
+      dims: costs
+
+  ### Existing wind offshore
+  wind_offshore:
+    name: 'Wind off-shore'
+    template: vre
+    cost_flow_cap:
+      data: 2700
+      index: monetary
+      dims: costs
+    cost_om_annual:
+      data: 70
+      index: monetary
+      dims: costs
+
+  ### New wind offshore
+  wind_offshore_new:
+    name: 'Wind off-shore new'
+    template: vre
+    cost_flow_cap:
+      data: 2700
+      index: monetary
+      dims: costs
+    cost_om_annual:
+      data: 70
+      index: monetary
+      dims: costs
+
+  ### Hydroelectric
+  hydro:
+    name: 'Hydroelectric'
+    base_tech: supply
+    carrier_out: electricity
+    source_unit: per_cap
+    lifetime: 60
+    cost_flow_cap:
+      data: 1600
+      index: monetary
+      dims: costs
+    cost_flow_out:
+      data: 0.02652
+      index: monetary
+      dims: costs
+    cost_om_annual:
+      data: 50
+      index: monetary
+      dims: costs
+
+  # STORAGE TECHNOLOGIES
+  ### Pumped Hydro Storage (PHS)
+  phs:
+    name: 'PHS storage'
+    base_tech: storage
+    carrier_in: electricity
+    carrier_out: electricity
+    storage_loss: 0
+    lifetime: 50
+    flow_cap_per_storage_cap_max: 0.125
+    flow_out_eff: 0.87
+    cost_flow_cap:
+      data: 1600
+      index: monetary
+      dims: costs
+    cost_om_annual:
+      data: 48
+      index: monetary
+      dims: costs
+
+  ### Electrochemical battery storage
+  battery_new:
+    name: 'Battery storage'
+    base_tech: storage
+    carrier_in: electricity
+    carrier_out: electricity
+    flow_cap_per_storage_cap_max: 0.25
+    storage_cap_max: 2e+8
+    lifetime: 15
+    flow_out_eff: 0.98
+    cost_storage_cap:
+      data: 500
+      index: monetary
+      dims: costs
+    cost_om_annual:
+      data: 7.22
+      index: monetary
+      dims: costs
+    cost_flow_out:
+      data: 0.0022
+      index: monetary
+      dims: costs
+
+  # IMPORT / EXPORT TECHNOLOGIES
+  ### Import from IT-CNO/IT-CSU
+  el_import:
+    name: 'Electricity import'
+    base_tech: supply
+    carrier_out: electricity
+    flow_cap_min: 1400000
+    flow_cap_max: 1400000
+    source_eff: 1
+    lifetime: 40
+    source_use_max: 1400000
+    cost_flow_out:
+      data: [0.15, 0.25]
+      index: [monetary, co2]
+      dims: costs
+
+  ### Import from SIC
+  el_import_sic:
+    name: 'Electricity import from SIC'
+    base_tech: supply
+    carrier_out: electricity
+    flow_cap_min: 1000000
+    flow_cap_max: 1000000
+    source_eff: 1
+    lifetime: 40
+    source_use_max: 1000000
+    cost_flow_out:
+      data: [0.15, 0.25]
+      index: [monetary, co2]
+      dims: costs
+
+  ### Export to IT-CNO/IT-CSU
+  el_export:
+    name: 'Electricity export'
+    base_tech: demand
+    carrier_in: electricity
+    sink_use_max: 1400000
+    cost_flow_in:
+      data: -0.13
+      index: monetary
+      dims: costs
+
+  ### Export to SIC
+  el_export_sic:
+    name: 'Electricity export to SIC'
+    base_tech: demand
+    carrier_in: electricity
+    sink_use_max: 1000000
+    cost_flow_in:
+      data: -0.13
+      index: monetary
+      dims: costs
+
+  # DEMAND
+  demand_el:
+    name: 'Power demand'
+    base_tech: demand
+    carrier_in: electricity

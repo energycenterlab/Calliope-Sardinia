@@ -1,0 +1,99 @@
+import:
+  - 'model_config/techs.yaml'
+  - 'model_config/techs_h2.yaml'
+  - 'model_config/transmission_techs.yaml'
+  - 'model_config/nodes.yaml'
+  - 'model_config/nodes_farm.yaml'
+  - 'model_config/nodes_h2.yaml'
+  - 'model_config/nodes_batteries.yaml'
+
+config:
+  init:
+    name: Calliope-Sardinia
+    calliope_version: 0.7.0
+    #subset.timesteps: ['2023-01-01 00:00:00', '2023-12-31 23:00:00']
+    subset.timesteps: ['2023-01-01 00:00:00', '2023-01-31 23:00:00']
+    broadcast_input_data: true  # allow single indexed parameter data entries to be broadcast across all index items, if there are multiple entries.
+    math_paths:
+      additional_math: "additional_math.yaml"
+    extra_math: ["additional_math"]
+    mode: base # Choices: base, operate, spores
+
+  build:
+    ensure_feasibility: true
+
+  solve:
+    solver: gurobi
+    save_logs: solver_logs
+    solver_options:
+      ResultFile: unfeasible.ilp
+      InfUnbdInfo: 1
+      IISMethod: 1
+
+data_definitions:
+  objective_cost_weights:
+    data: [0, 1]
+    index: [co2, monetary]
+    dims: costs
+
+  bigM: 1e11
+  cost_interest_rate:
+    data: 0.10
+    index: monetary
+    dims: costs
+
+  systemwide_co2_cap:
+    data: 0
+    index: co2
+    dims: costs
+
+  fossil_site_flow_cap_max:
+    data: [640000, 590000]
+    index: [P2, P5]
+    dims: nodes
+
+  fossil_site_member:
+    data: [ 1, 1, 1 ]
+    index: [ coal, natgas_ccs_rfit_coal, ccgt_natgas ]
+    dims: techs
+
+data_tables:
+  demand:
+    data: data_tables/demand_prov_2023.csv
+    rows: timesteps
+    columns: [nodes]
+    add_dims:
+      parameters: sink_use_equals
+      techs: demand_el
+
+  pv_res:
+    data: data_tables/cf_solar_prov_2023.csv
+    rows: timesteps
+    columns: [nodes]
+    add_dims:
+      techs: [pv_roof, pv_farm, pv_roof_new, pv_farm_new]
+      parameters: source_use_equals
+
+  wind_onshore_res:
+    data: data_tables/cf_windon_prov_2023.csv
+    rows: timesteps
+    columns: nodes
+    add_dims:
+      parameters: source_use_equals
+      techs: [wind_onshore, wind_onshore_new]
+
+  wind_offshore_res:
+    data: data_tables/cf_windoff_prov_2023.csv
+    rows: timesteps
+    columns: nodes
+    add_dims:
+      parameters: source_use_equals
+      techs: [wind_offshore, wind_offshore_new]
+
+  hydro_res:
+    data: data_tables/cf_hydro_prov_2023.csv
+    rows: timesteps
+    columns: nodes
+    add_dims:
+      parameters: source_use_equals
+      techs: [hydro]

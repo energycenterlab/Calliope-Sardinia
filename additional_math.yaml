@@ -1,0 +1,30 @@
+parameters:
+  systemwide_co2_cap:
+    title: Systemwide CO2 cap
+    description: Total allowed CO2 emissions (cost class 'co2') over the whole model horizon.
+    default: .inf
+    unit: gCO2
+
+  fossil_site_member:
+    default: 0
+
+  fossil_site_flow_cap_max:
+    title: "Fossil site max capacity"
+    description: "Max combined capacity of coal and natgas_coal_rfit at each node."
+    default: .inf
+    unit: kW
+
+constraints:
+  systemwide_co2_cap_constraint:
+    description: "Systemwide cap on total CO2 emissions"
+    foreach: [costs]
+    where: costs == co2
+    equations:
+      - expression: sum(cost, over=[nodes, techs]) == systemwide_co2_cap
+
+  coal_and_retrofit_site_cap:
+    description: "For nodes with coal plants, the combined capacity of coal and retrofit plants (natgas_coal_rfit and ccgt_natgas) cannot exceed the site max capacity."
+    foreach: [nodes, carriers]
+    where: fossil_site_flow_cap_max < .inf AND carriers == electricity
+    equations:
+      - expression: sum(flow_cap * fossil_site_member, over=[techs]) <= fossil_site_flow_cap_max

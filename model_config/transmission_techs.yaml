@@ -1,0 +1,66 @@
+templates:
+  # Variable Renewable Energy (VRE)
+  interzonal:
+    base_tech: transmission
+    carrier_in: electricity
+    carrier_out: electricity
+    flow_out_eff: 0.96
+    lifetime: 25
+
+techs:
+  # TRANSMISSION TECHNOLOGIES
+  p1_to_ext:
+    template: interzonal
+    link_from: P1
+    link_to: EXT
+    name: 'Transmission P1 -> EXT'
+    flow_cap_min: 1400000
+    flow_cap_max: 1400000
+
+  p5_to_sic:
+    template: interzonal
+    link_from: P5
+    link_to: SIC
+    name: 'Transmission P5 -> SIC'
+    flow_cap_min: 1000000
+    flow_cap_max: 1000000
+
+  p1_to_p2:
+    template: interzonal
+    link_from: P1
+    link_to: P2
+    name: 'Transmission P1 -> P2'
+    flow_cap_min: 1671000
+    flow_cap_max: 1671000
+
+  p2_to_p3:
+    template: interzonal
+    link_from: P2
+    link_to: P3
+    name: 'Transmission P2 -> P3'
+    flow_cap_min: 2031000
+    flow_cap_max: 2031000
+
+  p2_to_p4:
+    template: interzonal
+    link_from: P2
+    link_to: P4
+    name: 'Transmission P2 -> P4'
+    flow_cap_min: 594000
+    flow_cap_max: 594000
+
+  p3_to_p4:
+    template: interzonal
+    link_from: P2
+    link_to: P4
+    name: 'Transmission P3 -> P4'
+    flow_cap_min: 1494000
+    flow_cap_max: 1494000
+
+  p4_to_p5:
+    template: interzonal
+    link_from: P4
+    link_to: P5
+    name: 'Transmission P4 -> P5'
+    flow_cap_min: 1791000
+    flow_cap_max: 1791000

@@ -1,0 +1,164 @@
+nodes:
+  P1:
+    latitude: 40.7415
+    longitude: 8.9654
+
+    techs:
+      coal:
+        flow_cap_max: 640000
+      natgas_ccs_rfit_coal:
+        flow_cap_max: 640000
+      fossil_oil:
+        flow_cap_max: 240000
+      biogas:
+        flow_cap_max: 5000
+      hydro:
+        flow_cap_min: 37600
+        flow_cap_max: 37600
+      pv_farm:
+        flow_cap_min: 130260
+        flow_cap_max: 130260
+      pv_roof:
+        flow_cap_min: 179880
+        flow_cap_max: 179880
+      wind_onshore:
+        flow_cap_min: 648766
+        flow_cap_max: 648766
+      pv_roof_new:
+        flow_cap_max: 4510837
+
+      demand_el:
+
+  P2:
+    latitude: 40.1832
+    longitude: 9.3693
+
+    techs:
+      hydro:
+        flow_cap_min: 72100
+        flow_cap_max: 72100
+      fossil_oil:
+        flow_cap_max: 140000
+      biogas:
+        flow_cap_max: 2000
+      bioliquid:
+        flow_cap_max: 37000
+      biomass:
+        flow_cap_max: 2000
+      phs:
+        flow_cap_min: 240000
+        flow_cap_max: 240000
+      pv_farm:
+        flow_cap_min: 77170
+        flow_cap_max: 77170
+      pv_roof:
+        flow_cap_min: 106570
+        flow_cap_max: 106570
+      wind_onshore:
+        flow_cap_min: 134171
+        flow_cap_max: 134171
+      pv_roof_new:
+        flow_cap_max: 2144291
+
+      demand_el:
+
+  P3:
+    latitude: 39.9902
+    longitude: 8.7167
+
+    techs:
+      hydro:
+        flow_cap_min: 30300
+        flow_cap_max: 30300
+      biogas:
+        flow_cap_min: 2500
+        flow_cap_max: 2500
+      pv_farm:
+        flow_cap_min: 71950
+        flow_cap_max: 71950
+      pv_roof:
+        flow_cap_min: 99360
+        flow_cap_max: 99360
+      wind_onshore:
+        flow_cap_min: 102050
+        flow_cap_max: 102050
+      pv_roof_new:
+        flow_cap_max: 2271774
+
+      demand_el:
+
+  P4:
+    latitude: 39.4386
+    longitude: 8.9605
+
+    techs:
+      coal:
+        flow_cap_max: 590000
+      natgas_ccs_rfit_coal:
+        flow_cap_max: 590000
+      biogas:
+        flow_cap_max: 5000
+      biomass:
+        flow_cap_max: 13000
+      hydro:
+        flow_cap_min: 38700
+        flow_cap_max: 38700
+      pv_farm:
+        flow_cap_min: 101480
+        flow_cap_max: 101480
+      pv_roof:
+        flow_cap_min: 140140
+        flow_cap_max: 140140
+      wind_onshore:
+        flow_cap_min: 254736
+        flow_cap_max: 254736
+      pv_roof_new:
+        flow_cap_max: 4058336
+
+      demand_el:
+
+  P5:
+    latitude: 39.2075
+    longitude: 9.1077
+
+    techs:
+      fossil_oil:
+        flow_cap_max: 229000
+      syngas:
+        flow_cap_max: 575000
+      biogas:
+        flow_cap_max: 6400
+      biomass:
+        flow_cap_max: 35800
+      hydro:
+        flow_cap_min: 47700
+        flow_cap_max: 47700
+      pv_farm:
+        flow_cap_min: 187060
+        flow_cap_max: 187060
+      pv_roof:
+        flow_cap_min: 258330
+        flow_cap_max: 258330
+      wind_onshore:
+        flow_cap_min: 46491
+        flow_cap_max: 46491
+      pv_roof_new:
+        flow_cap_max: 3126552
+
+      demand_el:
+
+  EXT:
+    latitude: 42.3724
+    longitude: 9.1790
+
+    techs:
+      el_import:
+      el_export:
+
+  SIC:
+    latitude: 37.5343
+    longitude: 14.1550
+
+    techs:
+      el_import_sic:
+      el_export_sic:
